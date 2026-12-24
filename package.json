@@ -1,0 +1,15 @@
+{
+  "name": "lingoup",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LingoUp — apprentissage des langues FR/EN/DE/ES/LB, niveaux B1 à C2 — by CharlesEtduc",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
