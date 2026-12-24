@@ -15,7 +15,7 @@ Apprentissage des langues — **FR · EN · DE · ES · LB** — niveaux **B1 à
 ## Déploiement Render
 1. New Web Service → ce repo, branche `main`
 2. Build : `npm install` — Start : `npm start`
-3. Variable d'environnement : `MISTRAL_API_KEY` (clé API Mistral pour la génération d'exercices)
+3. Variable d'environnement : `LINGOUP_MISTRAL_API_KEY` (clé API Mistral pour la génération d'exercices)
 4. Optionnel : disque persistant monté sur `/data` pour conserver les progressions entre redémarrages (sinon stockage mémoire/fichier éphémère)
 
 `render.yaml` est fourni (Blueprint).
