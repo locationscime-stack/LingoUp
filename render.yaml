@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: lingoup
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: MISTRAL_API_KEY
+        sync: false
+      - key: NODE_ENV
+        value: production
