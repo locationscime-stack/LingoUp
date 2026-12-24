@@ -34,11 +34,11 @@ app.post("/api/progress", (req, res) => {
 });
 
 // ----- génération d'exercices via API Mistral -----
-const MISTRAL_KEY = process.env.MISTRAL_API_KEY;
+const MISTRAL_KEY = process.env.LINGOUP_MISTRAL_API_KEY;
 const MISTRAL_URL = "https://api.mistral.ai/v1/chat/completions";
 
 app.post("/api/generate", async (req, res) => {
-  if (!MISTRAL_KEY) return res.status(500).json({ error: "MISTRAL_API_KEY non configurée sur le serveur." });
+  if (!MISTRAL_KEY) return res.status(500).json({ error: "LINGOUP_MISTRAL_API_KEY non configurée sur le serveur." });
   const { lang = "fr", level = "B1", topic = "" } = req.body || {};
   const names = { fr: "français", en: "anglais", de: "allemand", es: "espagnol", lb: "luxembourgeois" };
   const prompt = [
