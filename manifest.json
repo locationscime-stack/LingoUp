@@ -1,0 +1,10 @@
+{
+  "name": "LingoUp",
+  "short_name": "LingoUp",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0e1a",
+  "theme_color": "#0b0e1a",
+  "description": "Apprentissage des langues FR/EN/DE/ES/LB, niveaux B1 à C2 — by CharlesEtduc",
+  "icons": []
+}
