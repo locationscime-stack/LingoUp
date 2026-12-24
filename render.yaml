@@ -6,7 +6,7 @@ services:
     buildCommand: npm install
     startCommand: npm start
     envVars:
-      - key: MISTRAL_API_KEY
+      - key: LINGOUP_MISTRAL_API_KEY
         sync: false
       - key: NODE_ENV
         value: production
