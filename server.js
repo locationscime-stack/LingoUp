@@ -45,7 +45,7 @@ app.post("/api/generate", async (req, res) => {
     "Tu es un professeur de langues. Génère 4 exercices d'entraînement de niveau CEFR " + level + " en " + (names[lang] || lang) + ".",
     topic ? "Point de grammaire : " + topic + "." : "",
     "Format JSON STRICT, sans texte autour :",
-    '{ "exercises": [ { "q": "question (avec consigne et verbe à l'infinitif entre parenthèses)", "a": ["réponse attendue"], "type": "text" } ] }',
+    '{ "exercises": [ { "q": "question (consigne et verbe infinitif entre parenthèses)", "a": ["réponse attendue"], "type": "text" } ] }',
     "Alternativement type \"mc\" avec options (4 propositions dont 1 correcte, a = [la réponse correcte]).",
     "Mélange 3 textes et 1 mc. Les questions peuvent être en français, la réponse est dans la langue cible.",
   ].filter(Boolean).join(" ");
