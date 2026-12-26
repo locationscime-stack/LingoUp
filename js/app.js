@@ -1,8 +1,8 @@
 // LingoUp — application — by CharlesEtduc
 // Accès localStorage blindé (Safari 'Bloquer tous les cookies' fait throw localStorage)
 var LS = {
-  get: function (k) { try { return window.LS.get(k); } catch (e) { return null; } },
-  set: function (k, v) { try { window.LS.set(k, v); } catch (e) {} }
+  get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+  set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
 };
 (function () {
   var L = window.LINGOUP;
