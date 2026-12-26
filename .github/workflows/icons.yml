@@ -1,0 +1,110 @@
+name: Generate PWA icons
+on:
+  push:
+    branches: [main]
+    paths: ['icons-trigger.txt']
+permissions:
+  contents: write
+jobs:
+  icons:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate icons
+        run: |
+          mkdir -p icons
+          python3 - <<'PYEOF'
+          import zlib, struct, os
+
+          def hex2rgb(h):
+              return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
+
+          BG = hex2rgb('0b0e1a')
+          CYAN = hex2rgb('00c3ff')
+          PINK = hex2rgb('ff2d95')
+
+          GLYPH = {
+          'L': ["X...", "X...", "X...", "X...", "X...", "X...", "XXX."],
+          'P': ["XXX.", "X..X", "X..X", "XXX.", "X...", "X...", "X..."],
+          }
+
+          def lerp(c1, c2, t):
+              return tuple(round(a + (b - a) * t) for a, b in zip(c1, c2))
+
+          def in_rounded_rect(x, y, x0, y0, x1, y1, r):
+              if x0 + r <= x <= x1 - r or y0 + r <= y <= y1 - r:
+                  return x0 <= x <= x1 and y0 <= y <= y1
+              cx = min(max(x, x0 + r), x1 - r)
+              cy = min(max(y, y0 + r), y1 - r)
+              return (x - cx) ** 2 + (y - cy) ** 2 <= r * r
+
+          def render(size):
+              S = 4
+              N = size * S
+              px = [[None] * N for _ in range(N)]
+              r_out = 0.22 * N
+              ring = 0.02 * N
+              gw, gh = 4, 7
+              pad = 0.26 * N
+              cell = (N - 2 * pad) / (2 * gw + 1)
+              lx = [pad, pad + gw * cell + cell]
+              ly0 = (N - gh * cell) / 2
+              for y in range(N):
+                  for x in range(N):
+                      inside = in_rounded_rect(x, y, 0, 0, N - 1, N - 1, r_out)
+                      if not inside:
+                          px[y][x] = BG
+                          continue
+                      if x < ring or y < ring or x > N - 1 - ring or y > N - 1 - ring:
+                          t = (x + y) / (2.0 * N)
+                          px[y][x] = lerp(CYAN, PINK, t)
+                          continue
+                      t = (x + y) / (2.0 * N)
+                      col = lerp(hex2rgb('10132a'), hex2rgb('1a1f42'), t)
+                      hit = False
+                      for li, ox in enumerate(lx):
+                          ch = 'LP'[li]
+                          gx = int((x - ox) / cell)
+                          gy = int((y - ly0) / cell)
+                          if 0 <= gx < gw and 0 <= gy < gh and GLYPH[ch][gy][gx] == 'X':
+                              hit = True
+                              break
+                      if hit:
+                          tt = (x + y) / (2.0 * N)
+                          col = lerp(CYAN, PINK, tt * 0.85)
+                      px[y][x] = col
+              out = [[None] * size for _ in range(size)]
+              for y in range(size):
+                  for x in range(size):
+                      rs = gs = bs = 0
+                      for dy in range(S):
+                          for dx in range(S):
+                              c = px[y * S + dy][x * S + dx]
+                              rs += c[0]; gs += c[1]; bs += c[2]
+                      out[y][x] = (rs // (S * S), gs // (S * S), bs // (S * S))
+              return out
+
+          def write_png(path, mat):
+              h = len(mat); w = len(mat[0])
+              raw = b''.join(b'\x00' + bytes(v for p in row for v in p) for row in mat)
+              def chunk(typ, data):
+                  c = typ + data
+                  return struct.pack('>I', len(data)) + c + struct.pack('>I', zlib.crc32(c) & 0xffffffff)
+              png = b'\x89PNG\r\n\x1a\n'
+              png += chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0))
+              png += chunk(b'IDAT', zlib.compress(raw, 9))
+              png += chunk(b'IEND', b'')
+              with open(path, 'wb') as f:
+                  f.write(png)
+              return os.path.getsize(path)
+
+          for s in (512, 192, 180):
+              print(s, write_png('icons/icon-%d.png' % s, render(s)))
+          PYEOF
+      - name: Commit icons
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add icons/
+          git commit -m "Auto: icônes PWA LP (512/192/180)" || echo "nothing to commit"
+          git push
