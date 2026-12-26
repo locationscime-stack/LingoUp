@@ -78,7 +78,7 @@ window.LINGOUP = {
         { id: "en-c2-1", title: "Register and idiom mastery",
           grammar: "Alternance de registres, phrasal verbs complexes, idiomes figés.",
           examples: ["Let's touch base offline.", "He was let go, to put it mildly."],
-          exercises: [ { q: "\"To bear fruit\" signifie :", type: "mc", options: ["produire des résultats", "supporter une charge", "devenir amer"], a: ["produire des résultats"] } ] }
+          exercises: [ { q: "« To bear fruit » signifie :", type: "mc", options: ["produire des résultats", "supporter une charge", "devenir amer"], a: ["produire des résultats"] } ] }
       ]
     },
     de: {
@@ -190,12 +190,12 @@ window.LINGOUP = {
   },
   dailyPool: [
     { lang: "fr", q: "Complétez : « Il faut que tu ___ vite. » (venir)", a: ["viennes"] },
-    { lang: "en", q: "Complete: \"If I ___ you, I'd stop."", a: ["were"] },
+    { lang: "en", q: "Complete : « If I ___ you, I'd stop. »", a: ["were"] },
     { lang: "de", q: "Ergänzen Sie : « Ich ___ gern ein Bier. » (haben, K II)", a: ["hätt", "hätte"] },
     { lang: "es", q: "Completa : « Espero que ___ (llover) mañana. »", a: ["llueva"] },
     { lang: "lb", q: "Ergänz : « Ech ___ (sinn) do. »", a: ["sinn"] },
     { lang: "fr", q: "« Bien que » est suivi de :", type: "mc", options: ["indicatif", "subjonctif", "conditionnel"], a: ["subjonctif"] },
-    { lang: "en", q: "\"Had I known, I ___ called."", a: ["would have"] },
+
     { lang: "de", q: "Passiv : « Das Auto ___ gewaschen. » (état)", a: ["ist"] }
   ]
 };
