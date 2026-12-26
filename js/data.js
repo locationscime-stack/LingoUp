@@ -5,7 +5,12 @@ window.LINGOUP = {
     en: { code: "en-GB", flag: "🇬🇧", name: "Anglais" },
     de: { code: "de-DE", flag: "🇩🇪", name: "Allemand" },
     es: { code: "es-ES", flag: "🇪🇸", name: "Espagnol" },
-    lb: { code: "lb-LU", flag: "🇱🇺", name: "Luxembourgeois" }
+    lb: { code: "lb-LU", flag: "🇱🇺", name: "Luxembourgeois" },
+    it: { code: "it-IT", flag: "🇮🇹", name: "Italien" },
+    pl: { code: "pl-PL", flag: "🇵🇱", name: "Polonais" },
+    ro: { code: "ro-RO", flag: "🇷🇴", name: "Roumain" },
+    pt: { code: "pt-PT", flag: "🇵🇹", name: "Portugais" },
+    el: { code: "el-GR", flag: "🇬🇷", name: "Grec" }
   },
   levels: ["B1", "B2", "C1", "C2"],
   lessons: {
@@ -179,6 +184,174 @@ window.LINGOUP = {
           examples: ["Mir hunn eis getraff."],
           exercises: [ { q: "« Merci villmols » signifie :", type: "mc", options: ["merci beaucoup", "de rien", "à bientôt"], a: ["merci beaucoup"] } ] }
       ]
+    },
+    it: {
+      B1: [
+        { id: "it-b1-1", title: "Passato prossimo vs imperfetto",
+          grammar: "Passato prossimo : action achevée. Imperfetto : habitude, description. Auxiliaire essere pour les verbes de mouvement.",
+          examples: ["Ieri ho visto un film.", "Da bambino andavo al mare."],
+          exercises: [
+            { q: "Ieri ___ (io, andare) al cinema.", a: ["sono andato", "sono andata"] },
+            { q: "Quando ___ piccolo, giocavo sempre fuori. (essere)", a: ["ero"] }
+          ] },
+        { id: "it-b1-2", title: "I pronomi combinati",
+          grammar: "mi, ti, ci, vi + lo, la, li, le, ne se combinent : me lo, ce la, gliene.",
+          examples: ["Me lo dai?", "Gliene parlo domani."],
+          exercises: [ { q: "___ lo dici ? (à moi)", a: ["Me"] } ] }
+      ],
+      B2: [
+        { id: "it-b2-1", title: "Congiuntivo presente",
+          grammar: "Après penso che, credo che, spero che, benché, affinché. Formes irrégulielles : sia, abbia, vada, faccia.",
+          examples: ["Penso che sia tardi.", "Spero che tu venga."],
+          exercises: [
+            { q: "Credo che lui ___ ragione. (avere)", a: ["abbia"] },
+            { q: "Benché ___ stanco, lavora. (essere)", a: ["sia"] }
+          ] }
+      ],
+      C1: [
+        { id: "it-c1-1", title: "Congiuntivo imperfetto e ipotesi",
+          grammar: "Se + congiuntivo imperfetto, condizionale presente ; se + trapassato, condizionale composto.",
+          examples: ["Se avessi tempo, viaggerei.", "Se avessi saputo, sarei venuto."],
+          exercises: [ { q: "Se ___ più soldi, comprerei una casa. (avere)", a: ["avessi"] } ] }
+      ],
+      C2: [
+        { id: "it-c2-1", title: "Congiuntivo trapassato e stile elevato",
+          grammar: "Avessi saputo..., fossi stato... : subjonctif passé sans se en style soutenu ; nuance concessive.",
+          examples: ["Fossi stato al tuo posto, avrei taciuto.", "Avessi ascoltato, non sarebbe successo."],
+          exercises: [ { q: "« Fossi stato » exprime :", type: "mc", options: ["une hypothèse passée", "un futur antérieur", "un ordre"], a: ["une hypothèse passée"] } ] }
+      ]
+    },
+    pl: {
+      B1: [
+        { id: "pl-b1-1", title: "Przypadki — le génitif",
+          grammar: "Le génitif répond à « kogo ? czego ? » : négation de l'objet, quantité, après Bez, dla, od, u, koło.",
+          examples: ["Nie mam czasu.", "Książka dla brata."],
+          exercises: [
+            { q: "Nie mam ___ (brat). (génitif sing.)", a: ["brata"] },
+            { q: "To jest prezent ___ siostry. (pour la sœur)", a: ["dla"] }
+          ] },
+        { id: "pl-b1-2", title: "Temps passé : -łem / -łam",
+          grammar: "Passé avec marque personnelle : -łem (masc.), -łam (fém.), -liśmy / -łyśmy (pluriel).",
+          examples: ["Czytałem książkę.", "Byłam w Krakowie."],
+          exercises: [ { q: "Wczoraj ___ (ja, m., obejrzeć) film.", a: ["obejrzałem"] } ] }
+      ],
+      B2: [
+        { id: "pl-b2-1", title: "Aspekt imperfectif / perfectif",
+          grammar: "Imperfectif : processus, habitude. Perfectif : résultat achevé. Paires : czytać/przeczytać, pisać/napisać.",
+          examples: ["Pisałem list przez godzinę.", "Napisałem list w pięć minut."],
+          exercises: [ { q: "Już ___ ten list. (achevé : napisać)", a: ["napisałem", "napisałam"] } ] }
+      ],
+      C1: [
+        { id: "pl-c1-1", title: "Konstrukcja zdania podrzędnego i żeby",
+          grammar: "żeby + infinitif (but), żeby + subjonctif (souhait) ; distinction ż e / iże.",
+          examples: ["Przyjdę, żeby pomóc.", "Chcę, żebyś przyszedł."],
+          exercises: [ { q: "Przyjechałem ___ ci pomóc.", a: ["żeby"] } ] }
+      ],
+      C2: [
+        { id: "pl-c2-1", title: "Środki stylistyczne i PARTITIVA",
+          grammar: "Partitif quantitatif, inversions poétiques, particules expressives (no,ż, ci).",
+          examples: ["Wypił herbaty.", "Coż to za widok!"],
+          exercises: [ { q: "« Napił się winy » : « winy » est au :", type: "mc", options: ["partitif (gén.)", "accusatif", "locatif"], a: ["partitif (gén.)"] } ] }
+      ]
+    },
+    ro: {
+      B1: [
+        { id: "ro-b1-1", title: "Timpurile trecute",
+          grammar: "Perfect compus : action achevée. Imperfect : habitude, arrière-plan. Mai mult ca perfect : antériorité.",
+          examples: ["Am fost la cinema ieri.", "Când eram copil, mergeam la mare."],
+          exercises: [
+            { q: "Ieri ___ (eu, merge) la piață.", a: ["am mers", "mergeam"] },
+            { q: "Copil fiind, ___ des la bunici. (habitude)", a: ["mergeam"] }
+          ] },
+        { id: "ro-b1-2", title: "Genul substantivelor",
+          grammar: "Neutre sing. = masculin, pluriel = féminin : un hotel / două hoteluri. Articles définis suffixés.",
+          examples: ["băiatul", "fata", "un scaun / două scaune"],
+          exercises: [ { q: "Article défini de « lup » :", a: ["lupul"] } ] }
+      ],
+      B2: [
+        { id: "ro-b2-1", title: "Conjunctivul",
+          grammar: "Să + subjonctif après a vrea, a trebui, trebuie să, înainte să. Formes : să fie, să aibă, să meargă.",
+          examples: ["Vreau să plec.", "Trebuie să merg."],
+          exercises: [ { q: "Vreau ___ vin cu tine. (a veni)", a: ["să vin"] } ] }
+      ],
+      C1: [
+        { id: "ro-c1-1", title: "Conditionalul-optativ și conjunctivul trecut",
+          grammar: "Aș fi mers : conditionnel passé. Să fi mers : subjonctif passé après un verbe au passé.",
+          examples: ["Aș fi venit dacă ai fi chemat.", "Voiam să fi plecat deja."],
+          exercises: [ { q: "___ vrut să fi venit mai devreme. (aș fi)", a: ["Aș"] } ] }
+      ],
+      C2: [
+        { id: "ro-c2-1", title: "Subjonctif et registre populaire",
+          grammar: "Conditionnel fam. : aș da / i-aș da-o ; subjonctif sans să après a lăsa (lasă-mă), particules (doară, măcar).",
+          examples: ["Lasă-mă să dorm.", "I-aș da-o și ieri."],
+          exercises: [ { q: "« Măcar » exprime :", type: "mc", options: ["une concession minimale", "un futur proche", "une interdiction"], a: ["une concession minimale"] } ] }
+      ]
+    },
+    pt: {
+      B1: [
+        { id: "pt-b1-1", title: "Pretérito perfeito vs imperfeito",
+          grammar: "Perfeito simples : action achevée. Imperfeito : habitude, description. Personne marquée par la désinence.",
+          examples: ["Ontem fui ao cinema.", "Antigamente ia toda semana."],
+          exercises: [
+            { q: "Ontem ___ (eu, ficar) em casa.", a: ["fiquei"] },
+            { q: "Criança, ___ sempre ao parque. (ir, habitude)", a: ["ia"] }
+          ] },
+        { id: "pt-b1-2", title: "Pronomes pessoais complemento",
+          grammar: "Pronoms toniques après préposition ; clitiques proclitiques (não o vi) ou enclitiques (vi-o).",
+          examples: ["Não o vejo.", "Deu-me o livro.", "Para mim, está bem."],
+          exercises: [ { q: "Não ___ vi ontem. (le, proclitique)", a: ["o"] } ] }
+      ],
+      B2: [
+        { id: "pt-b2-1", title: "Conjuntivo presente",
+          grammar: "Após esperar que, talvez, embora, para que. Formes : seja, tenha, vá, faça.",
+          examples: ["Espero que venhas.", "Embora seja caro, compro."],
+          exercises: [ { q: "Talvez ele ___ razão. (ter)", a: ["tenha"] } ] }
+      ],
+      C1: [
+        { id: "pt-c1-1", title: "Conjuntivo imperfeito e condicional",
+          grammar: "Se + imperfeito do conjuntivo, condicional ; se + mais-que-perfeito do conj., condicional composto.",
+          examples: ["Se tivesse tempo, viajava.", "Se tivesse sabido, teria vindo."],
+          exercises: [ { q: "Se ___ dinheiro, compraria um carro. (ter)", a: ["tivesse"] } ] }
+      ],
+      C2: [
+        { id: "pt-c2-1", title: "Infinitivo pessoal e mesóclise",
+          grammar: "Infinitif personnel (ao chegares, É importante estarmos) ; mésoclise (dir-se-ia) en style formel.",
+          examples: ["Ao chegares, liga-me.", "Dir-se-ia que tudo acabou."],
+          exercises: [ { q: "« Ao ___ (chegar, tu) » : infinitivo pessoal", a: ["chegares"] } ] }
+      ]
+    },
+    el: {
+      B1: [
+        { id: "el-b1-1", title: "Ο αόριστος και ο παρατατικός",
+          grammar: "Αόριστος : action achevée (έγραψα). Παρατατικός : habitude, arrière-plan (έγραφα).",
+          examples: ["Χθες πήγα στον κινηματογράφο.", "Όταν ήμουν φοιτητής, έγραφα γράμματα."],
+          exercises: [
+            { q: "Χθες ___ σπίτι. (πηγαίνω, αόριστος)", a: ["πήγα"] },
+            { q: "Παιδί, ___ συχνά θάλασσα. (πηγαίνω, παρατατικός)", a: ["πήγαινα"] }
+          ] },
+        { id: "el-b1-2", title: "Η δοτική",
+          grammar: "Datif ancien remplacé σε + accusatif : στο Μαρία, στον δάσκαλο.",
+          examples: ["Το έδωσα στη Μαρία.", "Μιλάω στον Γιάννη."],
+          exercises: [ { q: "Δίνω το βιβλίο ___ δάσκαλο. (au professeur)", a: ["στον", "στο δάσκαλο"] } ] }
+      ],
+      B2: [
+        { id: "el-b2-1", title: "Υποτακτική (να)",
+          grammar: "na + subjonctif, aspect marqué par l'aoriste ou le présent : να γράψω (achevé) / να γράφω (processus).",
+          examples: ["Θέλω να έρθω.", "Πρέπει να γράφεις κάθε μέρα."],
+          exercises: [ { q: "Θέλω ___ μαζί σου. (έρχομαι)", a: ["να έρθω", "να ρθω"] } ] }
+      ],
+      C1: [
+        { id: "el-c1-1", title: "Το απρελτικό (να + παρατατικός)",
+          grammar: "Irréel : να + imparfait ; Θα ήθελα να..., Αν είχα..., θα + conditionnel.",
+          examples: ["Αν είχα χρόνο, θα ταξίδευα.", "Να ήξερα την απάντηση!"],
+          exercises: [ { q: "Αν ___ λεφτά, θα αγόραζα σπίτι. (έχω, παρατατικός)", a: ["είχα"] } ] }
+      ],
+      C2: [
+        { id: "el-c2-1", title: "Καθαρεύουσα και λόγιες δομές",
+          grammar: "Registre archaïsant (καθαρεύουσα) vs δημοτική ; participes figés, génitif pluriel en -ων.",
+          examples: ["Ένεκεν της ανησυχίας μου...", "Δεόν είναι να μάθεις."],
+          exercises: [ { q: "« ένεκεν » signifie :", type: "mc", options: ["à cause de", "afin de", "malgré"], a: ["à cause de"] } ] }
+      ]
     }
   },
   pronounce: {
@@ -186,7 +359,12 @@ window.LINGOUP = {
     en: ["thought", "through", "though", "knowledge", "thorough", "schedule", "island"],
     de: ["Eichhörnchen", "Streichholzschächtelchen", "Brötchen", "Rührei", "zweiundvierzig"],
     es: ["desarrollar", "herramienta", "jirafa", "zorro", "desayuno"],
-    lb: ["Moien", "Lëtzebuerg", "Schärgen", "Zwanzeg", "guddeluessen", "eckeg"]
+    lb: ["Moien", "Lëtzebuerg", "Schärgen", "Zwanzeg", "guddeluessen", "eckeg"],
+    it: ["ghiaccio", "spaghetti", "scegliere", "aglio", "pesce", "signore"],
+    pl: ["szczypior", "chrząszcz", "bezwzględny", "W Szczebrzeszynie", "źdźbło"],
+    ro: ["mâncare", "bani", "românesc", "într-o", "pâine", "geacă"],
+    pt: ["trabalho", "coração", "exceção", "raios-x", "adeus", "peixe"],
+    el: ["ψυχολόγος", "θυμάμαι", "ξύλο", "γύρος", "έξοχος", "ζίζανιο"]
   },
   dailyPool: [
     { lang: "fr", q: "Complétez : « Il faut que tu ___ vite. » (venir)", a: ["viennes"] },
@@ -195,6 +373,12 @@ window.LINGOUP = {
     { lang: "es", q: "Completa : « Espero que ___ (llover) mañana. »", a: ["llueva"] },
     { lang: "lb", q: "Ergänz : « Ech ___ (sinn) do. »", a: ["sinn"] },
     { lang: "fr", q: "« Bien que » est suivi de :", type: "mc", options: ["indicatif", "subjonctif", "conditionnel"], a: ["subjonctif"] },
+    { lang: "it", q: "Completa : « Penso che lui ___ ragione. » (avere)", a: ["abbia"] },
+    { lang: "pl", q: "Uzupełnij : « Nie mam ___ » (brat, génitif)", a: ["brata"] },
+    { lang: "ro", q: "Completează : « Vreau ___ plec. » (subjonctif)", a: ["să"] },
+    { lang: "pt", q: "Completa : « Talvez ele ___ razão. » (ter)", a: ["tenha"] },
+    { lang: "el", q: "Συμπλήρωσε : « Θέλω ___ έρθω. »", a: ["να"] },
+    { lang: "it", q: "« Se ___ tempo, viaggerei » (avere)", a: ["avessi"] },
 
     { lang: "de", q: "Passiv : « Das Auto ___ gewaschen. » (état)", a: ["ist"] }
   ]
