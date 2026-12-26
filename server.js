@@ -33,6 +33,16 @@ app.post("/api/progress", (req, res) => {
   res.json({ ok: true, user });
 });
 
+// ----- compteur de connexions -----
+let visits = 0;
+try { visits = (JSON.parse(fs.readFileSync(path.join(DATA_DIR, "visits.json"), "utf8")) || {}).total || 0; } catch (e) {}
+app.post("/api/visit", (req, res) => {
+  visits++;
+  try { fs.writeFileSync(path.join(DATA_DIR, "visits.json"), JSON.stringify({ total: visits })); } catch (e) {}
+  res.json({ total: visits });
+});
+app.get("/api/visit", (req, res) => res.json({ total: visits }));
+
 // ----- génération d'exercices via API Mistral -----
 const MISTRAL_KEY = process.env.LINGOUP_MISTRAL_API_KEY;
 const MISTRAL_URL = "https://api.mistral.ai/v1/chat/completions";
