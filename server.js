@@ -55,12 +55,6 @@ function renderIcon(size) {
     rows.push(row);
   }
   const raw = Buffer.concat(rows);
-  function chunk(type, data) {
-    const len = Buffer.alloc(4); len.writeUInt32BE(data.length);
-    const body = Buffer.concat([Buffer.from(type, "ascii"), data]);
-    const crc = Buffer.alloc(4); crc.writeUInt32BE(require("zlib").crc32 ? 0 : crc32(body)); 
-    return Buffer.concat([len, body, crc]);
-  }
   function crc32(buf) {
     let c, table = [];
     for (let n = 0; n < 256; n++) { c = n; for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1); table[n] = c >>> 0; }
