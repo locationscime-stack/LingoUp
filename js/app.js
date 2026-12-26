@@ -1,4 +1,9 @@
 // LingoUp — application — by CharlesEtduc
+// Accès localStorage blindé (Safari 'Bloquer tous les cookies' fait throw localStorage)
+var LS = {
+  get: function (k) { try { return window.LS.get(k); } catch (e) { return null; } },
+  set: function (k, v) { try { window.LS.set(k, v); } catch (e) {} }
+};
 (function () {
   var L = window.LINGOUP;
   var API = ""; // même origine (Render sert le front)
@@ -13,14 +18,14 @@
     choice: null,
     dailyIdx: 0, dailyScore: 0, dailyItems: [], dailyChoice: null,
     rate: 0.9,
-    dark: localStorage.getItem("lingoup-theme") !== "light",
+    dark: LS.get("lingoup-theme") !== "light",
   };
   var store = loadStore();
   function loadStore() {
-    try { return JSON.parse(localStorage.getItem("lingoup-v1")) || { xp: 0, streak: 0, lastDay: null, done: {} }; }
+    try { return JSON.parse(LS.get("lingoup-v1")) || { xp: 0, streak: 0, lastDay: null, done: {} }; }
     catch (e) { return { xp: 0, streak: 0, lastDay: null, done: {} }; }
   }
-  function saveStore() { localStorage.setItem("lingoup-v1", JSON.stringify(store)); }
+  function saveStore() { LS.set("lingoup-v1", JSON.stringify(store)); }
   function addXp(n) { store.xp = (store.xp || 0) + n; saveStore(); renderHeader(); }
 
   function $(id) { return document.getElementById(id); }
@@ -345,11 +350,11 @@
     // synchronisation serveur
     var sync = el("div", "card");
     sync.innerHTML = "<h3>☁️ Sauvegarde de la progression</h3><p class='sub'>La progression est locale (navigateur). Envoyez-la au serveur pour la conserver entre appareils.</p>";
-    var url = localStorage.getItem("lingoup-sync-url") || (API + "/api/progress");
+    var url = LS.get("lingoup-sync-url") || (API + "/api/progress");
     var inp = el("input", "field");
     inp.value = url;
     inp.style.marginTop = ".5rem";
-    inp.oninput = function () { localStorage.setItem("lingoup-sync-url", inp.value); };
+    inp.oninput = function () { LS.set("lingoup-sync-url", inp.value); };
     var fb = el("div");
     var busy = false;
     var pushB = el("button", "btn small", "↑ Envoyer");
@@ -385,7 +390,7 @@
   function applyTheme() {
     document.body.classList.toggle("light", !S.dark);
     document.body.classList.toggle("dark", S.dark);
-    localStorage.setItem("lingoup-theme", S.dark ? "dark" : "light");
+    LS.set("lingoup-theme", S.dark ? "dark" : "light");
     renderHeader();
   }
 
