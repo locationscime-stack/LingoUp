@@ -299,7 +299,7 @@ var ICONS = (function () {
 
   // ---------- défi quotidien ----------
   function startDaily(p) {
-    S.dailyItems = shuffle(L.dailyPool).slice(0, 6);
+    S.dailyItems = shuffle(L.dailyPool.filter(function (it) { return it.lang === S.lang; })).slice(0, 6);
     S.dailyIdx = 0; S.dailyScore = 0; S.dailyChoice = null;
     renderDaily(p);
   }
